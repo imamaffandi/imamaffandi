@@ -1,7 +1,7 @@
 // Every image the site uses, re-exported by name so pages import from "@/assets" only.
 
 // Backgrounds
-export { default as skybg } from "./e5622c9d44812d9e784cba3940148de9.jpg";
+export { default as skybg } from "./bg.png";
 
 // Portraits & photos
 export { default as portrait } from "./meprimary.jpeg";

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Noise } from "@/components";
+// import { Noise } from "@/components";
 import { useSmoothScroll } from "@/components/SmoothScroll";
 import CircularGallery from "@/components/CircularGallery";
 import { data as projects, getProjectSummary } from "@/data/projects";
@@ -155,7 +155,7 @@ const Home = () => {
             className={`relative bg-dark bg-cover bg-fixed bg-bottom ${webgl ? "h-svh overflow-hidden" : "min-h-svh"}`}
         >
             <div className="pointer-events-none fixed inset-0">
-                <Noise />
+                {/* <Noise /> */}
             </div>
             <h1 className="sr-only">Projects</h1>
             {webgl ? <Carousel onUnsupported={() => setWebgl(false)} /> : <List />}

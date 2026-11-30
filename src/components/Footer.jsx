@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { links, social, whatsapp } from '../constant'
 import { skybg } from '../assets'
 import { gsap, useGSAP, MOTION_OK } from '../lib/motion'
-import Noise from './Noise'
+// import Noise from './Noise'
 
 const COLUMNS = [
     { title: 'Pages', items: links.map((i) => ({ label: i.title, to: i.link })) },
@@ -45,7 +45,7 @@ const Footer = () => {
                 ref={scope}
                 className='fixed inset-x-0 bottom-0 z-0 flex h-dvh w-full flex-col justify-between overflow-hidden bg-sky bg-cover px-5 pt-20 pb-4 text-white md:px-10 md:pt-28 md:pb-6'
                 style={{ backgroundImage: `url(${skybg})`, backgroundPosition: 'bottom' }}>
-                <Noise />
+                {/* <Noise /> */}
                 <section className='flex flex-col gap-4 md:gap-8'>
                     <h1 data-reveal className='font-display text-5xl leading-[1.05] tracking-tight md:text-8xl'>
                         Let's get in touch.
