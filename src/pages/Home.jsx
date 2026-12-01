@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-// import { Noise } from "@/components";
 import { useSmoothScroll } from "@/components/SmoothScroll";
 import CircularGallery from "@/components/CircularGallery";
 import { data as projects, getProjectSummary } from "@/data/projects";
@@ -59,40 +58,44 @@ function Carousel({ onUnsupported }) {
                     aria-label="Projects"
                 />
             </div>
-            <div className="absolute right-5 bottom-5 left-5 flex flex-col items-end gap-3 text-right font-text text-xs text-light md:left-auto md:w-[min(32rem,50vw)]">
-                {/* Details only appear while a project is highlighted (click a card to open it) */}
+            {/* The intro and the open card's details share one spot and swap when a card opens or closes */}
+            <div className="absolute bottom-5 left-5 grid max-w-1/2 font-text text-xs text-light">
+                <div
+                    aria-hidden={open}
+                    className={`col-start-1 row-start-1 self-end text-justify transition-[opacity,translate] duration-500 ${open ? "pointer-events-none invisible translate-y-2 opacity-0" : ""}`}
+                >
+                    <p>
+                        these are some of the projects I've worked on. Click a card to see more details, or use the arrow keys to navigate through them.
+                    </p>
+                    also, if you have a project in mind, feel free{" "}
+                    <a href={whatsapp} target="_blank" rel="noreferrer" className="underline hover:opacity-75">
+                        to reach out!
+                    </a>
+                </div>
                 <div
                     aria-live="polite"
                     aria-hidden={!open}
-                    className={`flex flex-col items-end gap-3 transition-[opacity,translate] duration-500 ${open ? "" : "pointer-events-none invisible translate-y-2 opacity-0"}`}
+                    className={`col-start-1 row-start-1 flex flex-col items-start gap-3 self-end transition-[opacity,translate] duration-500 ${open ? "" : "pointer-events-none invisible translate-y-2 opacity-0"}`}
                 >
                     <p>
                         <span className="tabular-nums opacity-60">({pad(active + 1)})</span> {p.title}
                     </p>
                     <p className="leading-relaxed opacity-80">{built}</p>
-                    <a href={p.link} target="_blank" rel="noreferrer" className="underline hover:opacity-75 px-4 py-2.5 text-light">
+                    <a href={p.link} target="_blank" rel="noreferrer" className="py-2.5 text-light underline hover:opacity-75">
                         Visit Site ↗
                     </a>
                 </div>
-                <div className="flex items-center gap-2">
-                    <span className="mr-2 tabular-nums opacity-60">
-                        {pad(active + 1)} / {pad(projects.length)}
-                    </span>
-                    <button type="button" onClick={() => gallery.current?.prev()} className="grid size-9 place-items-center text-light cursor-pointer hover:opacity-80" aria-label="Previous project">
-                        ←
-                    </button>
-                    <button type="button" onClick={() => gallery.current?.next()} className="grid size-9 place-items-center text-light cursor-pointer hover:opacity-80" aria-label="Next project">
-                        →
-                    </button>
-                </div>
             </div>
-            <div className="absolute bottom-5 text-justify left-5 max-w-1/2 font-text text-xs text-light">
-                <p>
-                    these are some of the projects I've worked on. Click a card to see more details, or use the arrow keys to navigate through them.
-                </p>
-                also, if you have a project in mind, feel free <a href={whatsapp} target="_blank" rel="noreferrer" className="underline hover:opacity-75">
-                    to reach out!
-                </a>
+            <div className="absolute right-5 bottom-5 flex items-center gap-2 font-text text-xs text-light">
+                <span className="mr-2 tabular-nums opacity-60">
+                    {pad(active + 1)} / {pad(projects.length)}
+                </span>
+                <button type="button" onClick={() => gallery.current?.prev()} className="grid size-9 cursor-pointer place-items-center text-light hover:opacity-80" aria-label="Previous project">
+                    ←
+                </button>
+                <button type="button" onClick={() => gallery.current?.next()} className="grid size-9 cursor-pointer place-items-center text-light hover:opacity-80" aria-label="Next project">
+                    →
+                </button>
             </div>
         </div>
     );
@@ -152,11 +155,8 @@ const Home = () => {
         <main
             id="main"
             style={{ backgroundImage: `url(${skybg})` }}
-            className={`relative bg-dark bg-cover bg-fixed bg-bottom ${webgl ? "h-svh overflow-hidden" : "min-h-svh"}`}
+            className={`relative bg-dark bg-cover bg-fixed bg-right-bottom md:bg-bottom ${webgl ? "h-svh overflow-hidden" : "min-h-svh"}`}
         >
-            <div className="pointer-events-none fixed inset-0">
-                {/* <Noise /> */}
-            </div>
             <h1 className="sr-only">Projects</h1>
             {webgl ? <Carousel onUnsupported={() => setWebgl(false)} /> : <List />}
         </main>

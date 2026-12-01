@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { Footer } from '@/components'
 import { gsap, useGSAP, MOTION_OK, revealOnScroll } from '@/lib/motion'
-import { portrait, portraitRed, view, work as workBackdrop } from '@/assets'
+import { portrait, portraitRed, view } from '@/assets'
 import { about } from '@/constant'
 
-const { statements, profile, services, journey, heroShots, work, figures, hobbies, albums } = about
+const { statements, profile, services, journey, heroShots, albums } = about
 
 // Layout only: where each floating image sits and how deep it reads (higher speed = closer)
 const HERO_SLOTS = [
@@ -13,21 +13,6 @@ const HERO_SLOTS = [
     { className: 'bottom-[14%] left-[14%] w-[9vw] aspect-square', speed: 1 },
     { className: 'bottom-[20%] right-[16%] w-[12vw] aspect-4/3', speed: 0.4 },
 ]
-
-const WORK_SLOTS = [
-    { className: 'md:col-span-5 aspect-4/3', speed: 0.2 },
-    { className: 'md:col-span-3 md:col-start-7 md:mt-[24vh] aspect-3/4', speed: 0.8 },
-    { className: 'md:col-span-3 md:col-start-10 md:-mt-[6vh] aspect-4/5', speed: 0.45 },
-]
-
-const FIGURE_SLOTS = [
-    { className: 'top-[6%] left-[4%] w-[12vw]', speed: 0.9 },
-    { className: 'top-[10%] right-[8%] w-[10vw]', speed: 0.4 },
-    { className: 'bottom-[6%] left-[18%] w-[9vw]', speed: 1.3 },
-    { className: 'bottom-[10%] right-[4%] w-[13vw]', speed: 0.7 },
-]
-
-const HOBBY_SPEEDS = [0.2, 0.7, 0.35, 0.9]
 
 const STATEMENT = 'font-display text-[clamp(1.75rem,3.4vw,3.25rem)] uppercase leading-[1.05] tracking-tight'
 const BODY = 'font-text text-sm leading-relaxed'
@@ -88,7 +73,6 @@ const About = () => {
         const half = Math.ceil(shuffled.length / 2)
         return {
             hero: shuffle(heroShots).slice(0, HERO_SLOTS.length),
-            figures: shuffle(figures),
             albumRows: [shuffled.slice(0, half), shuffled.slice(half)],
         }
     })
@@ -192,16 +176,6 @@ const About = () => {
                     </p>
                 </section>
 
-                {/* Work along the way: staggered project shots at different depths */}
-                <section className='grid grid-cols-1 gap-12 px-5 pb-32 md:grid-cols-12 md:gap-8 md:px-10 md:pb-56'>
-                    <Label className='md:col-span-12'>Along the way</Label>
-                    {work.map(({ src, name }, index) => (
-                        <Float key={name} src={src} alt={`${name} website`} speed={WORK_SLOTS[index].speed} className={`flex flex-col gap-3 ${WORK_SLOTS[index].className}`} imageClassName='min-h-0 flex-1 object-top'>
-                            <figcaption className={CAPTION}>{name}</figcaption>
-                        </Float>
-                    ))}
-                </section>
-
                 {/* Profile + what I do */}
                 <section className='grid grid-cols-1 gap-16 px-5 pb-32 md:grid-cols-12 md:gap-8 md:px-10 md:pb-48'>
                     <div className='md:col-span-6'>
@@ -261,54 +235,6 @@ const About = () => {
                     </ol>
                 </section>
 
-                {/* Perspective */}
-                <section className='grid grid-cols-1 gap-8 px-5 md:grid-cols-12 md:px-10'>
-                    <Label className='md:col-span-12'>Perspective</Label>
-                    <Statement runs={statements.boxes} as='h2' className='md:col-span-6' />
-                    <p data-reveal className={`${BODY} md:col-span-3 md:col-start-10 md:self-end`}>
-                        I've never been fond of putting people into boxes. A handful of labels, expectations, or someone else's perception can't define a person. We're all works in progress, constantly changing through the things we experience.
-                    </p>
-                </section>
-
-                {/* Experiment: the statement sits among the thinkers who shaped it */}
-                <section className='relative flex flex-col items-center gap-10 px-5 py-32 md:min-h-[120vh] md:justify-center md:px-10 md:py-56'>
-                    {picks.figures.map(({ src, name }, index) => (
-                        <Float
-                            key={name}
-                            src={src}
-                            alt={`Portrait of ${name}`}
-                            speed={FIGURE_SLOTS[index].speed}
-                            className={`absolute hidden flex-col gap-2 md:flex ${FIGURE_SLOTS[index].className}`}
-                            imageClassName='aspect-3/4 grayscale'>
-                            <figcaption className={CAPTION}>{name}</figcaption>
-                        </Float>
-                    ))}
-                    <p data-reveal className={`${BODY} relative text-dark/60`}>Perhaps that's how I see life, too.</p>
-                    <Statement runs={statements.experiment} as='h2' className='relative mx-auto max-w-4xl text-center' />
-                    {/* Small screens get the portraits as a strip instead */}
-                    <div className='grid w-full grid-cols-4 gap-2 md:hidden'>
-                        {picks.figures.map(({ src, name }) => (
-                            <img key={name} data-reveal src={src} alt={`Portrait of ${name}`} loading='lazy' className='aspect-3/4 w-full object-cover grayscale' />
-                        ))}
-                    </div>
-                </section>
-
-                {/* Off screen */}
-                {/* <section className='grid grid-cols-2 gap-4 px-5 pb-32 md:grid-cols-12 md:gap-8 md:px-10 md:pb-56'>
-                    <Label className='col-span-2 md:col-span-12'>Off screen</Label>
-                    {hobbies.map(({ src, label }, index) => (
-                        <Float
-                            key={label}
-                            src={src}
-                            alt={label}
-                            speed={HOBBY_SPEEDS[index]}
-                            className={`flex flex-col gap-3 md:col-span-3 ${index % 2 ? 'md:mt-[18vh]' : ''}`}
-                            imageClassName='aspect-3/4'>
-                            <figcaption className='font-display text-xl uppercase leading-none md:text-2xl'>{label}</figcaption>
-                        </Float>
-                    ))}
-                </section> */}
-
                 {/* On repeat: album covers drifting in opposite directions */}
                 <section aria-label='On repeat' className='flex flex-col gap-4 overflow-hidden pb-32 md:pb-48'>
                     <Label className='mb-4 px-5 md:px-10'>On repeat</Label>
@@ -323,26 +249,11 @@ const About = () => {
                     ))}
                 </section>
 
-                {/* Memory: dark full-bleed, so the nav switches to cream over it */}
-                <section data-memory data-nav-light className='relative flex min-h-svh items-center overflow-hidden bg-dark px-5 py-32 text-light md:px-10'>
-                    <img data-parallax src={workBackdrop} alt='' loading='lazy' className='absolute inset-0 size-full scale-115 object-cover opacity-45 grayscale' />
-                    <Label className='absolute top-24 left-5 md:left-10'>Memory</Label>
-                    <div className='relative ml-auto flex flex-col gap-8 md:w-1/2'>
-                        <p data-reveal className={`${BODY} max-w-md text-light/70`}>
-                            We spend so much time thinking about the future, chasing permanence, and worrying about how we'll be remembered.
-                        </p>
-                        <Statement runs={statements.memory} as='h2' />
-                        <p data-reveal className={`${BODY} max-w-md text-light/70`}>
-                            Maybe that's not something to be afraid of. Maybe it's a reason to appreciate being here in the first place.
-                        </p>
-                    </div>
-                </section>
-
                 {/* Today */}
                 <section className='grid grid-cols-1 md:grid-cols-2'>
                     <div className='flex flex-col justify-between gap-12 px-5 py-24 md:px-10'>
                         <div className='flex flex-col gap-8'>
-                            <Label>Today</Label>
+                            <Label>Perspective</Label>
                             <Statement runs={statements.today} as='h2' />
                             <p data-reveal className={`${BODY} max-w-md`}>
                                 So, while I'm here, I'd rather keep learning, keep creating, stay curious, and experience as much of this strange little existence as I can.

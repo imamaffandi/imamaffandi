@@ -3,38 +3,27 @@ import {
   blackParade,
   blackmotion,
   blackstudioPortfolio,
-  camus,
-  chess,
   code,
   dangerDays,
   gunsNRoses,
   hypnotize,
   inRainbows,
   journal,
-  kafka,
-  marcus,
-  music,
   ngwarung,
   ngwarungOffline,
-  nietzsche,
   okComputer,
   oktha,
-  okthaWorks,
   opaline,
   opalineInvitations,
   pierceTheVeil,
   queen,
-  reading,
   redistrict,
-  redistrictContact,
   restaurant,
   scaffld,
   scaffldProjects,
   stealThisAlbum,
   theBends,
   thesavannaHome,
-  thesavannaVillas,
-  workout,
 } from "@/assets";
 
 // ─── Site ─────────────────────────────────────────────────────────────────────
@@ -85,20 +74,7 @@ const statements = {
     ],
     ["technology, design, and creativity.", true],
   ],
-  boxes: [["Human beings are far too complex to fit into "], ["boxes.", true]],
-  experiment: [
-    [
-      "I don't see life as a fixed destination with a predefined meaning. I see it as ",
-    ],
-    ["an experiment", true],
-    [", something to explore, question, experience, and "],
-    ["occasionally get wrong.", true],
-  ],
   journey: [["A journey "], ["without a blueprint.", true]],
-  memory: [
-    ["Eventually, everything becomes a memory, and "],
-    ["even memories fade.", true],
-  ],
   today: [
     ["We don't live only once. "],
     ["We live every day", true],
@@ -176,31 +152,6 @@ const journey = [
   },
 ];
 
-const interests = [
-  {
-    label: "Philosophy",
-    detail: "Questions about existence, identity, meaning, and impermanence.",
-  },
-  {
-    label: "Psychology",
-    detail:
-      "Human behavior, perception, and how people understand themselves and others.",
-  },
-  {
-    label: "Technology",
-    detail:
-      "New tools, creative coding, and the ways technology changes what people can make.",
-  },
-  {
-    label: "Music & films",
-    detail: "Stories, atmosphere, and ideas that offer different perspectives.",
-  },
-  {
-    label: "Games",
-    detail: "Interactive worlds, systems, mechanics, and experiences.",
-  },
-];
-
 // Project shots picked at random to float around the hero
 const heroShots = [
   { src: scaffld, alt: "Scaffld website" },
@@ -213,26 +164,6 @@ const heroShots = [
   { src: restaurant, alt: "Restaurant website" },
   { src: redistrict, alt: "Reignite District website" },
   { src: thesavannaHome, alt: "The Savanna website" },
-];
-
-const work = [
-  { src: thesavannaVillas, name: "The Savanna" },
-  { src: redistrictContact, name: "Reignite District" },
-  { src: okthaWorks, name: "Oktha" },
-];
-
-const figures = [
-  { src: camus, name: "Albert Camus" },
-  { src: nietzsche, name: "Friedrich Nietzsche" },
-  { src: kafka, name: "Franz Kafka" },
-  { src: marcus, name: "Marcus Aurelius" },
-];
-
-const hobbies = [
-  { src: chess, label: "Chess" },
-  { src: reading, label: "Reading" },
-  { src: music, label: "Music" },
-  { src: workout, label: "Workout" },
 ];
 
 const albums = [
@@ -254,10 +185,6 @@ export const about = {
   profile,
   services,
   journey,
-  interests,
   heroShots,
-  work,
-  figures,
-  hobbies,
   albums,
 };
