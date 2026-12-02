@@ -42,8 +42,8 @@ const Footer = () => {
             <div ref={spacer} data-nav-light aria-hidden='true' className='h-dvh' />
             <footer
                 ref={scope}
-                className='fixed inset-x-0 bottom-0 z-0 flex h-dvh w-full flex-col justify-between overflow-hidden bg-sky bg-cover px-5 pt-20 pb-4 text-white md:px-10 md:pt-28 md:pb-6'
-                style={{ backgroundImage: `url(${skybg})`, backgroundPosition: 'bottom' }}>
+                className='fixed inset-x-0 bottom-0 z-0 flex h-dvh w-full flex-col justify-between overflow-hidden bg-cover bg-fixed bg-bottom-right md:bg-bottom px-5 pt-20 pb-4 text-white md:px-10 md:pt-28 md:pb-6'
+                style={{ backgroundImage: `url(${skybg})` }}>
                 <section className='flex flex-col gap-4 md:gap-8'>
                     <h1 data-reveal className='font-display text-5xl leading-[1.05] tracking-tight md:text-8xl'>
                         Let's get in touch.

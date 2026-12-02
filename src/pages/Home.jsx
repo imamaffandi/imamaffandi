@@ -155,7 +155,7 @@ const Home = () => {
         <main
             id="main"
             style={{ backgroundImage: `url(${skybg})` }}
-            className={`relative bg-dark bg-cover bg-fixed bg-right-bottom md:bg-bottom ${webgl ? "h-svh overflow-hidden" : "min-h-svh"}`}
+            className={`relative bg-dark bg-cover bg-fixed bg-bottom-right md:bg-bottom ${webgl ? "h-svh overflow-hidden" : "min-h-svh"}`}
         >
             <h1 className="sr-only">Projects</h1>
             {webgl ? <Carousel onUnsupported={() => setWebgl(false)} /> : <List />}

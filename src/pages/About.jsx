@@ -147,9 +147,9 @@ const About = () => {
                     </h1>
                     <img
                         data-hero-photo
-                        src={portrait}
+                        src={portraitRed}
                         alt='Portrait of Imam Affandi'
-                        className='relative mt-[-6vw] aspect-4/5 w-[min(22rem,60vw)] object-cover'
+                        className='relative mt-[-6vw] aspect-4/5 w-[min(22rem,60vw)] object-cover grayscale'
                     />
                     <div data-hero-meta className='absolute inset-x-5 bottom-5 grid grid-cols-2 gap-2 font-text text-xs md:grid-cols-3'>
                         <span>Creative Developer</span>
@@ -263,7 +263,7 @@ const About = () => {
                             </p>
                         </div>
                     </div>
-                    <Frame src={portraitRed} alt='Imam Affandi' className='aspect-4/5 size-full md:aspect-auto md:min-h-[80vh]' />
+                    <Frame src={portrait} alt='Imam Affandi' className='aspect-4/5 size-full md:aspect-auto md:min-h-[80vh]' />
                 </section>
 
                 <p className='px-5 py-10 font-text text-[0.65rem] text-dark/50 md:px-10'>
