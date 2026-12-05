@@ -29,8 +29,11 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      # Pages has no SPA rewrites; serving the app as 404.html lets deep links like /projects/x load
-      - run: cp dist/index.html dist/404.html
+          # GA4 Measurement ID (G-XXXXXXX), set under Settings > Secrets and variables > Actions > Variables.
+          # Left unset, the site builds without analytics.
+          VITE_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
+      # The build writes one HTML file per route plus a real 404.html (scripts/prerender.mjs),
+      # so direct loads of /profile etc. return 200 instead of falling back to 404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

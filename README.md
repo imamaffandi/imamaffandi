@@ -1,9 +1,9 @@
 # Imam Affandi
 
-### Frontend Developer · Web Motion · Interactive Experiences
+### Creative Developer · Web Motion · Interactive Experiences
 
-Independent creative developer based in Malang, Indonesia.  
-4+ years of experience building modern, interactive web experiences.
+Creative Developer based in Malang, Indonesia, and founder of Scaffld.  
+Building modern, interactive web experiences since 2021.
 
 ---
 

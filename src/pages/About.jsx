@@ -1,23 +1,32 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Footer } from '@/components'
 import { gsap, useGSAP, MOTION_OK, revealOnScroll } from '@/lib/motion'
-import { portrait, portraitRed, view } from '@/assets'
+import { portraitRed } from '@/assets'
 import { about } from '@/constant'
+import { caseStudies } from '@/data/caseStudies'
+import { data as projects, KIND_LABEL } from '@/data/projects'
 
-const { statements, profile, services, journey, heroShots, albums } = about
+const { statements, profile, services, process, journey, heroShots } = about
+
+// Case studies as cards: copy from data/caseStudies.js, image and label from the matching project
+const WORK = caseStudies.map((study) => {
+    const project = projects.find((p) => p.id === study.project)
+    return { ...study, image: project.image, label: KIND_LABEL[project.kind] }
+})
 
 // Layout only: where each floating image sits and how deep it reads (higher speed = closer)
 const HERO_SLOTS = [
-    { className: 'top-[14%] left-[5%] w-[13vw] aspect-4/3', speed: 0.6 },
-    { className: 'top-[20%] right-[6%] w-[11vw] aspect-4/5', speed: 1.2 },
-    { className: 'bottom-[14%] left-[14%] w-[9vw] aspect-square', speed: 1 },
-    { className: 'bottom-[20%] right-[16%] w-[12vw] aspect-4/3', speed: 0.4 },
+    { className: 'top-[16%] left-[5%] w-[12vw] aspect-4/3', speed: 0.6 },
+    { className: 'top-[22%] right-[6%] w-[10vw] aspect-4/5', speed: 1.2 },
+    { className: 'bottom-[14%] left-[14%] w-[8vw] aspect-square', speed: 1 },
+    { className: 'bottom-[18%] right-[16%] w-[11vw] aspect-4/3', speed: 0.4 },
 ]
 
 const STATEMENT = 'font-display text-[clamp(1.75rem,3.4vw,3.25rem)] uppercase leading-[1.05] tracking-tight'
 const BODY = 'font-text text-sm leading-relaxed'
-const CAPTION = 'font-text text-xs text-current/50'
 const ROW = 'grid grid-cols-12 gap-4 border-t border-current/15 py-5'
+const SECTION = 'grid grid-cols-1 gap-8 px-5 pb-24 md:grid-cols-12 md:px-10 md:pb-32'
 
 const pad = (index) => String(index + 1).padStart(2, '0')
 
@@ -52,30 +61,22 @@ const Statement = ({ runs, as: Tag = 'p', className = '' }) => (
 )
 
 // An image that drifts slower or faster than the page; higher speed reads as closer
-const Float = ({ src, alt = '', speed, className = '', imageClassName = '', children }) => (
+const Float = ({ src, alt = '', speed, className = '', imageClassName = '' }) => (
     <figure data-speed={speed} className={className}>
         <img src={src} alt={alt} loading='lazy' className={`size-full object-cover ${imageClassName}`} />
-        {children}
     </figure>
 )
 
 // A fixed frame whose image slides inside it as the frame crosses the viewport
 const Frame = ({ src, alt = '', className = '' }) => (
     <div className={`overflow-hidden ${className}`}>
-        <img data-parallax src={src} alt={alt} loading='lazy' className='size-full scale-115 object-cover' />
+        <img data-parallax src={src} alt={alt} loading='lazy' className='size-full scale-115 object-cover object-top' />
     </div>
 )
 
 const About = () => {
     const scope = useRef(null)
-    const [picks] = useState(() => {
-        const shuffled = shuffle(albums)
-        const half = Math.ceil(shuffled.length / 2)
-        return {
-            hero: shuffle(heroShots).slice(0, HERO_SLOTS.length),
-            albumRows: [shuffled.slice(0, half), shuffled.slice(half)],
-        }
-    })
+    const [heroPicks] = useState(() => shuffle(heroShots).slice(0, HERO_SLOTS.length))
 
     useGSAP(() => {
         const mm = gsap.matchMedia()
@@ -115,17 +116,6 @@ const About = () => {
                 })
             })
 
-            // Album rows slide in opposite directions
-            gsap.utils.toArray('[data-drift]').forEach((row) => {
-                const travel = () => -(row.scrollWidth - window.innerWidth)
-                const leftward = row.dataset.drift === 'left'
-                gsap.fromTo(row, { x: () => (leftward ? 0 : travel()) }, {
-                    x: () => (leftward ? travel() : 0),
-                    ease: 'none',
-                    scrollTrigger: { trigger: row.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-                })
-            })
-
             revealOnScroll(scope.current)
         })
     }, { scope })
@@ -133,14 +123,14 @@ const About = () => {
     return (
         <>
             <main ref={scope} className='relative z-10 w-full overflow-x-clip bg-light text-dark'>
-                {/* Hero */}
-                <section className='relative flex h-svh flex-col items-center justify-center px-5'>
-                    {picks.hero.map(({ src, alt }, index) => (
+                {/* Hero: shorter than a full screen so the introduction starts right below */}
+                <section className='relative flex min-h-[78svh] flex-col items-center justify-center px-5 pt-28 pb-20'>
+                    {heroPicks.map(({ src, alt }, index) => (
                         <div key={src} data-hero-float aria-hidden='true' className={`absolute hidden md:block ${HERO_SLOTS[index].className}`}>
                             <Float src={src} alt={alt} speed={HERO_SLOTS[index].speed} className='size-full' imageClassName='object-top' />
                         </div>
                     ))}
-                    <h1 aria-label='About' className='relative flex overflow-hidden font-display text-[23vw] uppercase leading-[0.8] tracking-[-0.04em]'>
+                    <h1 aria-label='About' className='relative flex overflow-hidden font-display text-[18vw] uppercase leading-[0.8] tracking-[-0.04em] md:text-[14vw]'>
                         {'About'.split('').map((letter, index) => (
                             <span key={index} data-hero-letter aria-hidden='true' className='block'>{letter}</span>
                         ))}
@@ -149,7 +139,7 @@ const About = () => {
                         data-hero-photo
                         src={portraitRed}
                         alt='Portrait of Imam Affandi'
-                        className='relative mt-[-6vw] aspect-4/5 w-[min(22rem,60vw)] object-cover grayscale'
+                        className='relative mt-[-4vw] aspect-4/5 w-[min(15rem,46vw)] object-cover grayscale'
                     />
                     <div data-hero-meta className='absolute inset-x-5 bottom-5 grid grid-cols-2 gap-2 font-text text-xs md:grid-cols-3'>
                         <span>Creative Developer</span>
@@ -158,117 +148,90 @@ const About = () => {
                     </div>
                 </section>
 
-                {/* Who */}
-                <section className='grid grid-cols-1 gap-8 px-5 py-32 md:grid-cols-12 md:px-10 md:py-48'>
-                    <Statement runs={statements.intro} as='h2' className='md:col-span-8' />
-                    <Label className='md:col-span-3 md:col-start-10 md:justify-self-end'>Imam Affandi</Label>
-                    <Frame src={view} className='mt-16 aspect-4/3 w-full md:col-span-4 md:col-start-5' />
+                {/* Who I am and what I do for clients */}
+                <section className='grid grid-cols-1 gap-10 px-5 py-24 md:grid-cols-12 md:gap-8 md:px-10 md:py-32'>
+                    <Statement runs={statements.intro} as='h2' className='md:col-span-9' />
+                    <p data-reveal className={`${BODY} md:col-span-4`}>
+                        I'm Imam Affandi, based in Indonesia and the founder of Scaffld, a web studio. I build sites that look distinctive, work well on phones, and make it easy for your customers to get in touch.
+                    </p>
+                    <dl className='font-text text-sm md:col-span-6 md:col-start-7'>
+                        {profile.map(({ term, detail }) => (
+                            <div key={term} data-reveal className={ROW}>
+                                <dt className='col-span-4 text-dark/50 md:col-span-3'>{term}</dt>
+                                <dd className='col-span-8 md:col-span-9'>{detail}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </section>
 
-                {/* About */}
-                <section className='grid grid-cols-1 gap-8 px-5 pb-32 md:grid-cols-12 md:px-10 md:pb-48'>
-                    <Label className='md:col-span-3'>About</Label>
-                    <p data-reveal className={`${BODY} md:col-span-3 md:col-start-7`}>
-                        I enjoy exploring ideas, building things, and understanding how they work. From interactive digital experiences to unconventional experiments, I'm drawn to the process of turning curiosity into something tangible.
-                    </p>
-                    <p data-reveal className={`${BODY} md:col-span-3 md:col-start-10`}>
-                        But my interests extend beyond the screen. Philosophy, psychology, human behavior, music, films, and games are some of the things that constantly shape my perspective.
-                    </p>
+                {/* Services */}
+                <section className={SECTION}>
+                    <Label className='md:col-span-3'>Services</Label>
+                    <ol className='md:col-span-9 md:col-start-4'>
+                        {services.map(({ title, detail }, index) => (
+                            <li key={title} data-reveal className={`${ROW} items-baseline`}>
+                                <span className='col-span-2 font-text text-xs text-dark/50 md:col-span-1'>{pad(index)}</span>
+                                <span className='col-span-10 font-display text-2xl uppercase leading-none tracking-tight md:col-span-5 md:text-3xl'>{title}</span>
+                                <span className={`${BODY} col-span-10 col-start-3 md:col-span-6 md:col-start-auto`}>{detail}</span>
+                            </li>
+                        ))}
+                    </ol>
                 </section>
 
-                {/* Profile + what I do */}
-                <section className='grid grid-cols-1 gap-16 px-5 pb-32 md:grid-cols-12 md:gap-8 md:px-10 md:pb-48'>
-                    <div className='md:col-span-6'>
-                        <Label className='mb-8'>Profile</Label>
-                        <dl className='font-text text-sm'>
-                            {profile.map(({ term, detail }) => (
-                                <div key={term} data-reveal className={ROW}>
-                                    <dt className='col-span-4 text-dark/50 md:col-span-3'>{term}</dt>
-                                    <dd className='col-span-8 md:col-span-9'>{detail}</dd>
-                                </div>
-                            ))}
-                        </dl>
+                {/* Selected work: the case studies */}
+                <section className={SECTION}>
+                    <div className='flex items-center justify-between md:col-span-12'>
+                        <Label>Selected work</Label>
+                        <Link to='/' className='font-text text-xs underline underline-offset-4 hover:opacity-75'>All projects →</Link>
                     </div>
-                    <div className='md:col-span-5 md:col-start-8'>
-                        <Label className='mb-8'>What I do</Label>
-                        <ol>
-                            {services.map((service, index) => (
-                                <li key={service} data-reveal className={`${ROW} items-baseline`}>
-                                    <span className='col-span-2 font-text text-xs text-dark/50'>{pad(index)}</span>
-                                    <span className='col-span-10 font-display text-2xl uppercase leading-none tracking-tight md:text-3xl'>{service}</span>
-                                </li>
-                            ))}
-                        </ol>
-                    </div>
+                    <ul className='grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6'>
+                        {WORK.map(({ slug, title, image, label, summary }) => (
+                            <li key={slug} data-reveal>
+                                <Link to={`/work/${slug}`} className='group flex flex-col gap-4'>
+                                    <Frame src={image} alt={`${title} website`} className='aspect-16/10 w-full' />
+                                    <div className='flex items-baseline justify-between gap-4'>
+                                        <span className='font-display text-3xl leading-none group-hover:opacity-75'>{title}</span>
+                                        <span className='font-text text-xs text-dark/50'>{label}</span>
+                                    </div>
+                                    <p className={`${BODY} text-dark/70`}>{summary}</p>
+                                    <span className='font-text text-xs underline underline-offset-4'>Read case study →</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                {/* Process */}
+                <section className={SECTION}>
+                    <Label className='md:col-span-12'>Process</Label>
+                    <ol className='grid grid-cols-1 md:col-span-12 md:grid-cols-5 md:gap-6'>
+                        {process.map(({ title, detail }, index) => (
+                            <li key={title} data-reveal className='flex flex-col gap-3 border-t border-current/15 py-5'>
+                                <span className='font-text text-xs text-dark/50'>{pad(index)}</span>
+                                <span className='font-display text-2xl uppercase leading-none tracking-tight'>{title}</span>
+                                <span className={BODY}>{detail}</span>
+                            </li>
+                        ))}
+                    </ol>
                 </section>
 
                 {/* Journey: the title stays pinned beside the chapters on wide screens */}
-                <section className='grid grid-cols-1 gap-12 px-5 pb-32 md:grid-cols-12 md:gap-8 md:px-10 md:pb-48'>
+                <section className={SECTION}>
                     <div className='flex flex-col gap-8 md:sticky md:top-24 md:col-span-5 md:self-start'>
                         <Label>Journey</Label>
                         <Statement runs={statements.journey} as='h2' />
                     </div>
                     <ol className='md:col-span-6 md:col-start-7'>
-                        {journey.map(({ title, paragraphs, image }, index) => (
+                        {journey.map(({ title, text }, index) => (
                             <li key={title} data-reveal className={ROW}>
                                 <p className='col-span-12 font-text text-xs text-dark/50 md:col-span-4'>
                                     {pad(index)} — {title}
                                 </p>
-                                <div className='col-span-12 flex flex-col gap-4 md:col-span-8'>
-                                    {paragraphs.map((paragraph) => (
-                                        <p key={paragraph} className={BODY}>{paragraph}</p>
-                                    ))}
-                                    {image && (
-                                        <figure className='mt-4 flex flex-col gap-3'>
-                                            <Frame src={image.src} alt={image.caption} className='aspect-16/10 w-full' />
-                                            <figcaption className={CAPTION}>{image.caption}</figcaption>
-                                        </figure>
-                                    )}
-                                </div>
+                                <p className={`${BODY} col-span-12 md:col-span-8`}>{text}</p>
                             </li>
                         ))}
-                        <li data-reveal className='border-t border-current/15 pt-10'>
-                            <p className='font-display text-2xl uppercase leading-[1.05] tracking-tight md:text-3xl'>
-                                Still becoming. Still curious. <span className='text-accent'>Still figuring things out.</span>
-                            </p>
-                        </li>
                     </ol>
                 </section>
-
-                {/* On repeat: album covers drifting in opposite directions */}
-                <section aria-label='On repeat' className='flex flex-col gap-4 overflow-hidden pb-32 md:pb-48'>
-                    <Label className='mb-4 px-5 md:px-10'>On repeat</Label>
-                    {picks.albumRows.map((row, index) => (
-                        <ul key={index} data-drift={index ? 'right' : 'left'} className='flex w-max gap-4 px-5 md:px-10'>
-                            {row.map(({ src, alt }) => (
-                                <li key={alt} className='w-[42vw] md:w-[22vw]'>
-                                    <img src={src} alt={alt} loading='lazy' className='aspect-square w-full object-cover' />
-                                </li>
-                            ))}
-                        </ul>
-                    ))}
-                </section>
-
-                {/* Today */}
-                <section className='grid grid-cols-1 md:grid-cols-2'>
-                    <div className='flex flex-col justify-between gap-12 px-5 py-24 md:px-10'>
-                        <div className='flex flex-col gap-8'>
-                            <Label>Perspective</Label>
-                            <Statement runs={statements.today} as='h2' />
-                            <p data-reveal className={`${BODY} max-w-md`}>
-                                So, while I'm here, I'd rather keep learning, keep creating, stay curious, and experience as much of this strange little existence as I can.
-                            </p>
-                            <p data-reveal className={`${BODY} max-w-md text-dark/60`}>
-                                Still figuring things out. And probably always will.
-                            </p>
-                        </div>
-                    </div>
-                    <Frame src={portrait} alt='Imam Affandi' className='aspect-4/5 size-full md:aspect-auto md:min-h-[80vh]' />
-                </section>
-
-                <p className='px-5 py-10 font-text text-[0.65rem] text-dark/50 md:px-10'>
-                    No more self-destructive thoughts. We should realize that we often suffer more in our imagination than in reality. And despite the hardship in life, love abounds. And it can always get better.
-                </p>
             </main>
             <Footer />
         </>

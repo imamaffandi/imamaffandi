@@ -1,11 +1,11 @@
 // Every image the site uses, re-exported by name so pages import from "@/assets" only.
 
-// Backgrounds
-export { default as skybg } from "./bg.png";
+// Backgrounds: the sky/grass scene is applied with the .bg-sky class (src/index.css),
+// which serves bg.avif with a bg.webp fallback
 
 // Portraits & photos
 export { default as portrait } from "./meprimary.jpeg";
-export { default as portraitRed } from "./me.png";
+export { default as portraitRed } from "./me.webp";
 export { default as view } from "./view.png";
 
 // Projects: `<name>` is each project's hero shot, `<name><Page>` its other pages

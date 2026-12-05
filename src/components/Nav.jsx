@@ -38,7 +38,9 @@ const Nav = () => {
     const light = DARK_PAGES.includes(pathname) || overDark
 
     return (
-        <header className={`fixed inset-x-5 top-5 z-50 flex items-center justify-between transition-colors duration-300 ${light ? 'text-light' : 'text-dark'}`}>
+        // Over light content the bar gets the page colour so body text doesn't run under the links;
+        // over dark areas (home, footer curtain) it stays transparent so the scene shows through
+        <header className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-5 pb-3 transition-colors duration-300 ${light ? 'bg-transparent text-light' : 'bg-light text-dark'}`}>
             <Link to={'/'} className='font-display text-xl tracking-widest'>imamaffandi</Link>
             <Link to={'/profile'} className='font-text text-xs underline hover:opacity-75'>profile</Link>
         </header>

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { links, social, whatsapp } from '../constant'
-import { skybg } from '../assets'
 import { gsap, useGSAP, MOTION_OK } from '../lib/motion'
 
 const COLUMNS = [
@@ -42,8 +41,7 @@ const Footer = () => {
             <div ref={spacer} data-nav-light aria-hidden='true' className='h-dvh' />
             <footer
                 ref={scope}
-                className='fixed inset-x-0 bottom-0 z-0 flex h-dvh w-full flex-col justify-between overflow-hidden bg-cover bg-fixed bg-bottom-right md:bg-bottom px-5 pt-20 pb-4 text-white md:px-10 md:pt-28 md:pb-6'
-                style={{ backgroundImage: `url(${skybg})` }}>
+                className='bg-sky fixed inset-x-0 bottom-0 z-0 flex h-dvh w-full flex-col justify-between overflow-hidden bg-cover bg-fixed bg-bottom-right md:bg-bottom px-5 pt-20 pb-4 text-white md:px-10 md:pt-28 md:pb-6'>
                 <section className='flex flex-col gap-4 md:gap-8'>
                     <h1 data-reveal className='font-display text-5xl leading-[1.05] tracking-tight md:text-8xl'>
                         Let's get in touch.
@@ -57,6 +55,7 @@ const Footer = () => {
                             href={whatsapp}
                             target='_blank'
                             rel='noopener noreferrer'
+                            data-track-location='footer_cta'
                             className='inline-block font-display text-2xl text-white underline decoration-1 underline-offset-8 transition-opacity duration-200 hover:opacity-75 md:text-4xl'>
                             Message on WhatsApp →
                         </a>
@@ -68,7 +67,7 @@ const Footer = () => {
                         <div data-reveal className='flex flex-col gap-4 md:col-span-4'>
                             <span className='font-display text-3xl'>Imam Affandi</span>
                             <p className='hidden max-w-[34ch] font-text text-xs leading-relaxed text-white/85 sm:block'>
-                                Frontend developer building fast, motion-rich websites for studios, creators and growing businesses.
+                                Creative Developer building fast, motion-rich websites for studios, creators and growing businesses.
                             </p>
                         </div>
                         <nav aria-label='Contact links' className='grid grid-cols-2 gap-x-8 gap-y-5 font-text text-xs sm:grid-cols-3 md:col-span-7 md:col-start-6'>
@@ -80,7 +79,7 @@ const Footer = () => {
                                             <li key={item.label}>
                                                 {item.to
                                                     ? <Link to={item.to} className={linkClass}>{item.label}</Link>
-                                                    : <a href={item.href} target='_blank' rel='noopener noreferrer' className={linkClass}>{item.label}</a>}
+                                                    : <a href={item.href} target='_blank' rel='noopener noreferrer' data-track-location='footer_links' className={linkClass}>{item.label}</a>}
                                             </li>
                                         ))}
                                     </ul>
