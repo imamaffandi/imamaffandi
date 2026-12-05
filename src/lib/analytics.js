@@ -1,6 +1,5 @@
-// Google Analytics 4. Loads only when a Measurement ID is provided at build time
-// (VITE_GA_ID, set from the GA_MEASUREMENT_ID repository variable in the Pages workflow)
-// and never in dev, so local work doesn't pollute the reports.
+// Google Analytics 4. The Measurement ID comes from VITE_GA_ID in .env.production, so it is
+// only set in production builds; dev never loads analytics and doesn't pollute the reports.
 // Page views on client-side navigation come from GA4's enhanced measurement
 // ("Page changes based on browser history events", on by default).
 
